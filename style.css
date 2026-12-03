@@ -1,0 +1,211 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(circle at 15% 20%, #29205b 0%, transparent 35%),
+        radial-gradient(circle at 85% 80%, #172c55 0%, transparent 35%),
+        #080b16;
+    color: white;
+}
+
+.calculator {
+    width: 100%;
+    max-width: 390px;
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 28px;
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    box-shadow: 0 25px 70px rgba(0,0,0,0.5);
+}
+
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.calculator-header h1 {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.calculator-header p {
+    margin-top: 6px;
+    color: #969db3;
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #5ee7b5;
+    box-shadow: 0 0 12px #5ee7b5;
+}
+
+.display {
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 20px 5px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.expression {
+    width: 100%;
+    min-height: 25px;
+    text-align: right;
+    color: #929bb2;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.result {
+    max-width: 100%;
+    margin-top: 10px;
+    color: white;
+    font-size: clamp(30px, 8vw, 42px);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    transition: all 0.25s ease;
+}
+
+.result.updated {
+    animation: resultPop 0.25s ease;
+}
+
+@keyframes resultPop {
+    0% { transform: scale(0.94); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    min-width: 0;
+    height: 65px;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.07);
+    color: white;
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+    background: rgba(255,255,255,0.16);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+button:active {
+    transform: scale(0.94);
+}
+
+button:focus-visible {
+    outline: 2px solid #8b7cff;
+    outline-offset: 3px;
+}
+
+.function {
+    background: rgba(255,255,255,0.13);
+    color: #c5baff;
+}
+
+.operator {
+    background: rgba(113,94,255,0.18);
+    color: #a99aff;
+}
+
+.operator:hover {
+    background: rgba(113,94,255,0.35);
+}
+
+.equals {
+    grid-column: span 2;
+    background: linear-gradient(135deg, #7257ff, #a35cff);
+    box-shadow: 0 8px 22px rgba(114,87,255,0.25);
+}
+
+.equals:hover {
+    background: linear-gradient(135deg, #846dff, #b273ff);
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    color: #777f96;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 420px) {
+    .calculator {
+        padding: 22px;
+    }
+
+    .buttons {
+        gap: 9px;
+    }
+
+    button {
+        height: 60px;
+        border-radius: 15px;
+    }
+}
+
+@media (max-height: 650px) {
+    .calculator {
+        padding: 18px;
+    }
+
+    .calculator-header {
+        margin-bottom: 12px;
+    }
+
+    .display {
+        min-height: 85px;
+        margin-bottom: 12px;
+    }
+
+    button {
+        height: 52px;
+    }
+
+    footer {
+        margin-top: 15px;
+    }
+}
